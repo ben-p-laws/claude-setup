@@ -1,7 +1,195 @@
 {
   "version": 1,
-  "updated_at": "2026-11-26T22:05:05.682Z",
-  "pending": [],
+  "updated_at": "2026-11-29T20:09:41.942Z",
+  "pending": [
+    {
+      "id": "anthropics-knowledge-work-data",
+      "name": "Data (Anthropic)",
+      "type": "plugin",
+      "category": "other",
+      "summary": "Anthropic's analyst plugin: write-query, explore-data, validate-data, statistical-analysis, build-dashboard, plus a skill that captures your warehouse context.",
+      "why": "Matches your day job: validate-data is a pre-share QA pass on SQL results and methodology, and the context extractor teaches Claude your tables.",
+      "source_url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/data",
+      "approved_at": "2026-11-29T04:13:56.896Z",
+      "install": [
+        "/plugin marketplace add anthropics/knowledge-work-plugins",
+        "/plugin install data@knowledge-work-plugins"
+      ],
+      "vetting": "Anthropic, Apache-2.0, v1.1.0, updated 23 Nov. Markdown skills plus one zip-packaging script. Bundles 8 warehouse connector entries (BigQuery, Snowflake, Hex etc) that only do anything once you sign in."
+    },
+    {
+      "id": "anthropics-security-guidance",
+      "name": "Security Guidance",
+      "type": "plugin",
+      "category": "other",
+      "summary": "Anthropic's security reviewer: warns on risky edits, reviews each diff, and runs a deeper review on git commit (XSS, IDOR, auth bypass, secrets).",
+      "why": "Catches Supabase RLS gaps and leaked keys in vibe-coded changes before they ship to Vercel.",
+      "source_url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance",
+      "approved_at": "2026-11-29T04:14:06.214Z",
+      "install": [
+        "/plugin marketplace add anthropics/claude-plugins-official",
+        "/plugin install security-guidance@claude-plugins-official"
+      ],
+      "vetting": "Anthropic, official marketplace, v2.0.21. Hooks on edit/stop/commit; first run pip-installs the Claude Agent SDK into a venv under ~/.claude/security. LLM reviews use your Claude sign-in, so they eat usage on every turn."
+    },
+    {
+      "id": "capawesome-capacitor-core",
+      "name": "Capacitor Core skills (Capawesome)",
+      "type": "plugin",
+      "category": "gaming",
+      "summary": "App creation, dev patterns, Capacitor 4 to 8 upgrades, setup for 160+ plugins, iOS/Android gotchas, plus an optional hosted Capacitor docs MCP.",
+      "why": "For when you wrap TopBins or CricIQ as an app: avoids the usual native config traps.",
+      "source_url": "https://github.com/capawesome-team/skills",
+      "approved_at": "2026-11-29T04:13:55.283Z",
+      "install": [
+        "/plugin marketplace add capawesome-team/skills",
+        "/plugin install capacitor-core@capawesome-skills"
+      ],
+      "vetting": "Capawesome (Capacitor plugin maker), MIT, v1.1.0, updated 19 Nov. Markdown skills, no hooks. Vendor flavoured: other plugins in the marketplace push Capawesome Cloud, so install only capacitor-core."
+    },
+    {
+      "id": "chromedevtools-chrome-devtools-mcp",
+      "name": "Chrome DevTools MCP",
+      "type": "mcp",
+      "category": "gaming",
+      "summary": "Claude drives Chrome with DevTools: perf traces, LCP debugging, memory leaks, Lighthouse a11y audits, network and console.",
+      "why": "Goes past Playwright's click-and-screenshot: find what makes a quiz round drop frames or load slow on mobile.",
+      "source_url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "approved_at": "2026-11-29T04:14:03.634Z",
+      "install": [
+        "/plugin marketplace add anthropics/claude-plugins-official",
+        "/plugin install chrome-devtools-mcp@claude-plugins-official"
+      ],
+      "vetting": "Google Chrome DevTools team, Apache-2.0, v1.14.0 released 24 Nov, in Anthropic's official marketplace. Runs npx chrome-devtools-mcp@latest. Google usage stats on by default: set CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1 to opt out."
+    },
+    {
+      "id": "cloudai-x-threejs-skills",
+      "name": "Three.js Skills",
+      "type": "skill",
+      "category": "design",
+      "summary": "13 skills pinned to three.js r186 and R3F 9: shaders, TSL/WebGPU, postprocessing, performance, glTF pipeline, with a list of outdated APIs models still reach for.",
+      "why": "If you add 3D trophies, pitch scenes or shader backgrounds to TopBins/CricIQ, Claude writes code that runs on the current release.",
+      "source_url": "https://github.com/CloudAI-X/threejs-skills",
+      "approved_at": "2026-11-29T04:13:49.088Z",
+      "install": [
+        "git clone --depth 1 https://github.com/CloudAI-X/threejs-skills.git /tmp/threejs-skills",
+        "mkdir -p ~/.claude/skills && cp -r /tmp/threejs-skills/skills/* ~/.claude/skills/",
+        "rm -rf /tmp/threejs-skills"
+      ],
+      "vetting": "CloudAI-X, MIT, ~3.9k stars, updated 19 Oct. Markdown only, no scripts."
+    },
+    {
+      "id": "coreyhaines31-marketingskills",
+      "name": "Marketing Skills",
+      "type": "plugin",
+      "category": "other",
+      "summary": "53 growth skills: SEO audit, programmatic SEO, AI search, schema, social, launch, A/B testing, referrals, analytics.",
+      "why": "SEO and social growth for TopBins and CricIQ, e.g. programmatic pages per player/team and schema for quiz pages.",
+      "source_url": "https://github.com/coreyhaines31/marketingskills",
+      "approved_at": "2026-11-29T04:14:04.816Z",
+      "install": [
+        "/plugin marketplace add coreyhaines31/marketingskills",
+        "/plugin install marketing-skills@marketingskills"
+      ],
+      "vetting": "Corey Haines, ~63k stars, MIT, v2.14.29 updated 26 Nov. Mostly markdown; a couple of helper scripts only fetch public pages (archive.org, crt.sh). Some skills point to sponsored partner tools: ignore those."
+    },
+    {
+      "id": "dannyjpwilliams-ui-sound-design",
+      "name": "UI Sound Design",
+      "type": "skill",
+      "category": "gaming",
+      "summary": "Describe a sound in plain words, get Web Audio/Tone.js code, preview it in a browser page, refine. Recipes for clicks, chimes, success/error, whooshes.",
+      "why": "Correct/wrong answer pings and streak sounds for the quizzes, synthesised in code so there are no audio files to host.",
+      "source_url": "https://github.com/dannyjpwilliams/ui-sound-design-skill",
+      "approved_at": "2026-11-29T04:13:50.055Z",
+      "install": [
+        "git clone --depth 1 https://github.com/dannyjpwilliams/ui-sound-design-skill /tmp/ui-sound-design",
+        "mkdir -p ~/.claude/skills && cp -r /tmp/ui-sound-design/skills/ui-sound-design ~/.claude/skills/ui-sound-design",
+        "rm -rf /tmp/ui-sound-design"
+      ],
+      "vetting": "Danny Williams, MIT, updated Apr 2026. Markdown plus a local preview page and an optional analyzer script that only reads a local file (uses ffmpeg if present). No network calls."
+    },
+    {
+      "id": "dbt-labs-dbt-agent-skills",
+      "name": "dbt Agent Skills",
+      "type": "plugin",
+      "category": "other",
+      "summary": "dbt Labs' skills: build models, unit tests, semantic layer, troubleshoot job errors, dbt state, docs lookup.",
+      "why": "Only worth it if your team runs dbt. If so, Claude writes models and tests the way dbt Labs recommends.",
+      "source_url": "https://github.com/dbt-labs/dbt-agent-skills",
+      "approved_at": "2026-11-29T04:14:01.039Z",
+      "install": [
+        "/plugin marketplace add dbt-labs/dbt-agent-skills",
+        "/plugin install dbt@dbt-agent-marketplace"
+      ],
+      "vetting": "dbt Labs (official), Apache-2.0, updated 21 Oct. Docs-search script downloads dbt's llms-full.txt to a local cache, nothing executable. Has evals and tests."
+    },
+    {
+      "id": "emilkowalski-skills",
+      "name": "Emil Kowalski's design skills",
+      "type": "skill",
+      "category": "design",
+      "summary": "Animation and UI craft skills from the ex-Vercel/Linear design engineer: animate, review/improve animations, choreograph, animation performance, mobile-native fixes, break-ui.",
+      "why": "Tells Claude the right easing, duration and what not to animate, so quiz transitions and score reveals stop looking stock.",
+      "source_url": "https://github.com/emilkowalski/skills",
+      "approved_at": "2026-11-29T04:14:02.553Z",
+      "install": [
+        "git clone --depth 1 https://github.com/emilkowalski/skills.git /tmp/emil-skills",
+        "mkdir -p ~/.claude/skills && cp -r /tmp/emil-skills/skills/{emil-design-eng,animate,review-animations,improve-animations,find-animation-opportunities,animation-performance,choreograph,mobile-native,break-ui} ~/.claude/skills/",
+        "rm -rf /tmp/emil-skills"
+      ],
+      "vetting": "Emil Kowalski, ~60k stars, MIT, updated 15 Nov. All markdown, no scripts. No plugin manifest, so it copies 9 of the 20 skills (skips Swift/Expo/Sonner ones)."
+    },
+    {
+      "id": "felipebasurto-unslop-ui",
+      "name": "unslop-ui",
+      "type": "plugin",
+      "category": "design",
+      "summary": "Strips AI tells from UI and chart copy: eyebrow labels, 01/02 numbering, pulse dots, 'Learn more →', chart titles that name the chart, legend boxes, equal stat cards.",
+      "why": "Stop Slop for screens: cleans quiz UI copy on both sites and the chart clutter in dashboards you build at work.",
+      "source_url": "https://github.com/felipebasurto/unslop-ui",
+      "approved_at": "2026-11-29T04:13:47.595Z",
+      "install": [
+        "/plugin marketplace add felipebasurto/unslop-ui",
+        "/plugin install unslop-ui@unslop-ui"
+      ],
+      "vetting": "Felipe Basurto, MIT, v1.0.2, updated 25 Nov, ~940 stars and rising fast. Markdown skill only, no hooks or scripts; shows a plan first if you ask."
+    },
+    {
+      "id": "lottiefiles-motion-design-skill",
+      "name": "Motion Design (LottieFiles)",
+      "type": "skill",
+      "category": "design",
+      "summary": "Motion director playbook: timing and easing tables, choreography, Disney principles for UI, entrance/feedback/ambient patterns. Library-agnostic.",
+      "why": "Decides what the animation should feel like before GSAP writes it, so quiz reveals and score pops look designed, not default.",
+      "source_url": "https://github.com/LottieFiles/motion-design-skill",
+      "approved_at": "2026-11-29T04:13:58.322Z",
+      "install": [
+        "git clone --depth 1 https://github.com/LottieFiles/motion-design-skill /tmp/lottie-motion-skill",
+        "mkdir -p ~/.claude/skills",
+        "cp -r /tmp/lottie-motion-skill/skills/motion-design ~/.claude/skills/motion-design",
+        "rm -rf /tmp/lottie-motion-skill"
+      ],
+      "vetting": "LottieFiles (official), MIT, updated 19 Nov. Pure markdown, no scripts. README upsells their Creator MCP; you don't need it."
+    },
+    {
+      "id": "mengto-optimize-web-animations",
+      "name": "Optimize Web Animations (Meng To)",
+      "type": "skill",
+      "category": "gaming",
+      "summary": "Profiles a page, pauses offscreen CSS/RAF/GSAP/WebGL work, and hunts leaks from uncleaned timers, listeners and observers.",
+      "why": "Keeps long quiz sessions smooth on phones once GSAP effects stack up, and checks the fix in a real browser.",
+      "source_url": "https://github.com/MengTo/Skills/tree/main/agent-skills/codex/optimize-web-animations",
+      "approved_at": "2026-11-29T04:13:59.840Z",
+      "install": [
+        "git clone --depth 1 https://github.com/MengTo/Skills /tmp/mengto-skills",
+        "mkdir -p ~/.claude/skills",
+        "cp -r /tmp/mengto-skills/agent-skills/codex/optimize-web-animations ~/.claude/skills/optimize-web-animations",
+        "rm -rf /tmp/mengto-skills"
+      ],
+      "vetting": "Meng To, MIT, updated 27 Nov. Markdown plus a demo page, no scripts that run. Written for Codex: it says use Codex Browser and avoid Chrome, so Claude will swap in Playwright."
+    }
+  ],
   "installed": [
     {
       "id": "anthropics-claude-plugins-official-frontend-design",
